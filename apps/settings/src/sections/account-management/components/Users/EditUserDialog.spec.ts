@@ -35,7 +35,7 @@ vi.mock('../../../../components/Users/userFormUtils.ts', async (importActual) =>
 		quota: { id: 'default' },
 		language: { code: 'en' },
 		manager: { id: '' },
-		teams: [],
+		departments: [],
 		reports: [],
 	}),
 	diffPayload: () => ({ displayName: 'Bobby' }),

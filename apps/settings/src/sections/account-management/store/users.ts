@@ -342,11 +342,11 @@ export const useUsersStore = defineStore('settings-users', {
 		},
 
 		/**
-		 * Get the team names already in use, to suggest them
+		 * Get the department names already in use, to suggest them
 		 */
-		async fetchTeamNames(): Promise<string[]> {
-			const response = await api.get(generateOcsUrl('cloud/user/teams'))
-			return response.data.ocs.data.teams
+		async fetchDepartmentNames(): Promise<string[]> {
+			const response = await api.get(generateOcsUrl('cloud/user/departments'))
+			return response.data.ocs.data.departments
 		},
 
 		/**

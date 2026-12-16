@@ -71,20 +71,20 @@ test.describe('Settings: User Manager Management', () => {
 		expect((await getAccount(page, user.userId))?.manager).toBeFalsy()
 	})
 
-	test('can add a team through the edit dialog', async ({ page, user }) => {
+	test('can add a department through the edit dialog', async ({ page, user }) => {
 		const settingsPage = new SettingsUsersPage(page)
 		await settingsPage.open()
 
 		await settingsPage.openEditDialog(user.userId)
 		const dialog = settingsPage.editUserDialog()
 
-		const teamsCombobox = dialog.getByRole('combobox', { name: 'Teams' })
-		await teamsCombobox.fill('Files team')
-		await teamsCombobox.press('Enter')
+		const departmentsCombobox = dialog.getByRole('combobox', { name: 'Departments' })
+		await departmentsCombobox.fill('Engineering')
+		await departmentsCombobox.press('Enter')
 
 		await settingsPage.saveEditDialog()
 
 		await expect(getToast(page, /Account updated/i)).toBeVisible()
-		expect((await getAccount(page, user.userId))?.teams).toEqual(['Files team'])
+		expect((await getAccount(page, user.userId))?.departments).toEqual(['Engineering'])
 	})
 })

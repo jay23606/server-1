@@ -25,7 +25,7 @@ export interface IUser {
 	firstLoginTimestamp: number
 	lastLoginTimestamp: number
 	manager: string
-	teams?: string[]
+	departments?: string[]
 	enabled: boolean
 	backendCapabilities: {
 		setPassword: boolean

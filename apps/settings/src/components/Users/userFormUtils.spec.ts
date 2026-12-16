@@ -138,16 +138,16 @@ describe('diffPayload', () => {
 			quota: { id: '1 GB', label: '1 GB' },
 			language: { code: 'en', name: 'English' },
 			manager: 'alice',
-			teams: ['Files team'],
+			departments: ['Engineering'],
 			reports: [{ id: 'carol' }, { id: 'dave' }],
 			...overrides,
 		}
 	}
 
-	it('sends the whole teams list when it changed', () => {
+	it('sends the whole departments list when it changed', () => {
 		const data = makeFormData()
-		expect(diffPayload(data, makeFormData({ teams: ['Files team', 'Viewer'] }))).toEqual({ teams: ['Files team', 'Viewer'] })
-		expect(diffPayload(data, makeFormData({ teams: [] }))).toEqual({ teams: [] })
+		expect(diffPayload(data, makeFormData({ departments: ['Engineering', 'Viewer'] }))).toEqual({ departments: ['Engineering', 'Viewer'] })
+		expect(diffPayload(data, makeFormData({ departments: [] }))).toEqual({ departments: [] })
 	})
 
 	it('sends the report ids when they changed, whatever their order', () => {

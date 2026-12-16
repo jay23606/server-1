@@ -28,7 +28,7 @@ export interface FormData {
 	quota: QuotaOption
 	language: LanguageOption
 	manager: string | { id: string, displayname?: string }
-	teams: string[]
+	departments: string[]
 	/** Accounts reporting to this one, only loaded when editing */
 	reports: Array<{ id: string, displayname?: string }>
 }
@@ -110,7 +110,7 @@ export function userToFormData(user, allGroups, quotaOptions, serverLanguages) {
 		quota,
 		language: resolveLanguage(user, serverLanguages),
 		manager: user.manager ?? '',
-		teams: [...(user.teams ?? [])],
+		departments: [...(user.departments ?? [])],
 		reports: [],
 	}
 }
@@ -147,8 +147,8 @@ export function diffPayload(initial: FormData, current: FormData) {
 		payload.manager = currentManagerId
 	}
 
-	if (JSON.stringify(current.teams) !== JSON.stringify(initial.teams)) {
-		payload.teams = current.teams
+	if (JSON.stringify(current.departments) !== JSON.stringify(initial.departments)) {
+		payload.departments = current.departments
 	}
 
 	const currentReportIds = current.reports.map((r) => r.id).sort()
